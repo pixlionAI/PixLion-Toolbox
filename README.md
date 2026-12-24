@@ -2,8 +2,6 @@
 
 ComfyUI自定义节点工具箱 - PixLion 出品
 
-> 本项目基于 [Dapao-Toolbox](https://github.com/paolaoshi/Dapao-Toolbox) 修改而来，遵循 MIT 许可证，详见 [LICENSE](LICENSE)。
-
 ## 📦 节点列表
 - ✨增加显存内存自动优化节点，运行之前先运行一次此节点，能有效释放显存内存，避免后续节点运行失败。
 ![alt text](image-2.png)
