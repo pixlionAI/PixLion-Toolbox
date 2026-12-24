@@ -67,7 +67,7 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "PixLionLoadFolderImages": "📂 文件夹加载图像",
     "PixLionSafeSaveImage": "💾 安全保存图像",
     "PixLionSavePSD": "📄 保存为PSD",
-    "PixLionImageRatioLimitNode": "📏 图像比尺寸限定",
+    "PixLionImageRatioLimitNode": "📏 图像尺寸与比例限定",
     "PixLionBatchImageResize": "🔧 批量文件尺寸修改",
     "PixLionImageCompressionNode": "🗜️ 画质无损压缩",
     "PixLionRandomPromptLineExtractNode": "🎲 随机提示词行提取",
@@ -108,3 +108,34 @@ NODE_DISPLAY_NAME_MAPPINGS["PixLionOutfitPoseContract"] = "🧍 姿势取景约�
 from .pixlion_widget_align_fix import PixLion_WidgetAlignFix
 NODE_CLASS_MAPPINGS["PixLion_WidgetAlignFix"] = PixLion_WidgetAlignFix
 NODE_DISPLAY_NAME_MAPPINGS["PixLion_WidgetAlignFix"] = "🦁 控件对齐修复"
+
+
+# 连续漫画模块与上游 Dapao-Toolbox / 新版 ComfyUI-llama_Dapao 共用 DapaoManga* 节点 ID 和 /dapao/manga 路由；
+# 若同目录已安装带 manga_project.py 的 Dapao-Toolbox，则跳过重复注册，避免路由冲突。
+import os as _os
+if not _os.path.isfile(_os.path.join(_os.path.dirname(__file__), "..", "Dapao-Toolbox", "manga_project.py")):
+    from . import manga_project
+    NODE_CLASS_MAPPINGS.update(manga_project.NODE_CLASS_MAPPINGS)
+    NODE_DISPLAY_NAME_MAPPINGS.update(manga_project.NODE_DISPLAY_NAME_MAPPINGS)
+
+from .pixlion_video_compare import PixLionVideoCompare
+NODE_CLASS_MAPPINGS["PixLionVideoCompare"] = PixLionVideoCompare
+NODE_DISPLAY_NAME_MAPPINGS["PixLionVideoCompare"] = "🎞️ 视频对比"
+from . import pixlion_video_compare_export
+
+from .pixlion_portrait_photo_options import PixLionPortraitFraming, PixLionPortraitPhotoOptions
+NODE_CLASS_MAPPINGS["PixLionPortraitPhotoOptions"] = PixLionPortraitPhotoOptions
+NODE_DISPLAY_NAME_MAPPINGS["PixLionPortraitPhotoOptions"] = "📷 人像拍摄多选"
+
+NODE_CLASS_MAPPINGS["PixLionPortraitFraming"] = PixLionPortraitFraming
+NODE_DISPLAY_NAME_MAPPINGS["PixLionPortraitFraming"] = "主图人脸位置与占比"
+
+from .pixlion_video_edit_settings import PixLionVideoEditSettings
+NODE_CLASS_MAPPINGS["PixLionVideoEditSettings"] = PixLionVideoEditSettings
+NODE_DISPLAY_NAME_MAPPINGS["PixLionVideoEditSettings"] = "视频选区与输出设置"
+from .pixlion_segment_plan import PixLionSegmentWindow
+NODE_CLASS_MAPPINGS["PixLionSegmentWindow"] = PixLionSegmentWindow
+NODE_DISPLAY_NAME_MAPPINGS["PixLionSegmentWindow"] = "读取当前分段范围"
+from .pixlion_segment_plan import PixLionShotOverview, PixLionReviewedPlan
+NODE_CLASS_MAPPINGS.update(PixLionShotOverview=PixLionShotOverview, PixLionReviewedPlan=PixLionReviewedPlan)
+NODE_DISPLAY_NAME_MAPPINGS.update(PixLionShotOverview="原片时间联系表", PixLionReviewedPlan="智能切点复核与执行计划")
